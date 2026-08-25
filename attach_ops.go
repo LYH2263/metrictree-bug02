@@ -80,9 +80,9 @@ func (t *Tree) Detach(ctx context.Context, path string) error {
 
 func (t *Tree) ListNodes() []Node {
 	if t.nodeListCache != nil {
-		return t.nodeListCache
+		return cloneNodeList(t.nodeListCache)
 	}
 	out := nodesFromStore(t.store.List())
 	t.nodeListCache = out
-	return t.nodeListCache
+	return cloneNodeList(t.nodeListCache)
 }

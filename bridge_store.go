@@ -55,6 +55,21 @@ func nodesFromStore(list []nodestore.Node) []Node {
     return out
 }
 
+// cloneNodeList returns a copy of the node slice so callers cannot mutate the
+// internal nodeListCache by editing the returned slice or its elements. The
+// maps inside each Node are already deep-copied by nodeFromStore, but the
+// slice header and backing array are shared until we copy them here.
+func cloneNodeList(list []Node) []Node {
+    if list == nil {
+        return nil
+    }
+    out := make([]Node, len(list))
+    for i, n := range list {
+        out[i] = nodeFromStore(nodeToStore(n))
+    }
+    return out
+}
+
 func toRollupInputs(nodes []Node) []rollup.NodeInput {
     byParent := make(map[string][]Node)
     for _, n := range nodes {
